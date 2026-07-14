@@ -1,0 +1,1493 @@
+<title>导演手册 · 理解与教学 — Claude Code × Remotion 短视频生产线</title>
+<style>
+  :root {
+    --paper: #e7e4dd;
+    --paper-2: #efece6;
+    --paper-3: #dedad1;
+    --ink: #1a1a1a;
+    --ink-soft: #4c4842;
+    --ink-faint: #6f6a60;
+    --line: rgba(26, 26, 26, 0.13);
+    --line-strong: rgba(26, 26, 26, 0.28);
+    --marker: #e04329;
+    --marker-soft: rgba(224, 67, 41, 0.14);
+    --highlight: #f5c518;
+    --grey: #8a8672;
+    --shadow: rgba(60, 48, 30, 0.16);
+    --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei",
+      "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas,
+      monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #16140f;
+      --paper-2: #1e1b15;
+      --paper-3: #26221a;
+      --ink: #ece7dd;
+      --ink-soft: #b3ad9f;
+      --ink-faint: #837d6f;
+      --line: rgba(236, 231, 221, 0.13);
+      --line-strong: rgba(236, 231, 221, 0.26);
+      --marker: #f2593b;
+      --marker-soft: rgba(242, 89, 59, 0.18);
+      --highlight: #f5c518;
+      --grey: #8f897a;
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #e7e4dd;
+    --paper-2: #efece6;
+    --paper-3: #dedad1;
+    --ink: #1a1a1a;
+    --ink-soft: #4c4842;
+    --ink-faint: #6f6a60;
+    --line: rgba(26, 26, 26, 0.13);
+    --line-strong: rgba(26, 26, 26, 0.28);
+    --marker: #e04329;
+    --marker-soft: rgba(224, 67, 41, 0.14);
+    --shadow: rgba(60, 48, 30, 0.16);
+  }
+  :root[data-theme="dark"] {
+    --paper: #16140f;
+    --paper-2: #1e1b15;
+    --paper-3: #26221a;
+    --ink: #ece7dd;
+    --ink-soft: #b3ad9f;
+    --ink-faint: #837d6f;
+    --line: rgba(236, 231, 221, 0.13);
+    --line-strong: rgba(236, 231, 221, 0.26);
+    --marker: #f2593b;
+    --marker-soft: rgba(242, 89, 59, 0.18);
+    --shadow: rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 88px 88px;
+    opacity: 0.5;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .mono {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--marker);
+    font-weight: 600;
+  }
+  .cue {
+    color: var(--marker);
+    font-weight: 800;
+  }
+  .mark {
+    background: linear-gradient(
+      to bottom,
+      transparent 12%,
+      var(--highlight) 12%,
+      var(--highlight) 88%,
+      transparent 88%
+    );
+    color: #1a1a1a;
+    padding: 0 0.12em;
+    font-weight: 700;
+  }
+
+  .toggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 20;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--paper-2);
+    color: var(--ink-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toggle:hover {
+    color: var(--marker);
+    border-color: var(--marker);
+  }
+  .toggle:focus-visible {
+    outline: 2px solid var(--marker);
+    outline-offset: 2px;
+  }
+
+  .hero {
+    padding: 116px 0 60px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    font-weight: 900;
+    margin: 22px 0 0;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .l2 {
+    color: var(--ink-soft);
+  }
+  .hero .lede {
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 26px 0 0;
+  }
+  .doc-pair {
+    margin-top: 22px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+  .doc-pair b {
+    color: var(--marker);
+    font-weight: 700;
+  }
+  .wavewrap {
+    margin-top: 46px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--paper-2);
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -30px var(--shadow);
+  }
+  .wavewrap canvas {
+    display: block;
+    width: 100%;
+    height: 168px;
+  }
+  .wavewrap .strip {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 18px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+
+  section {
+    padding: 62px 0;
+    border-top: 1px solid var(--line);
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .sec-tc {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--marker);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .sec-head h2 {
+    font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+    font-weight: 800;
+    margin: 0;
+  }
+  .sec-sub {
+    color: var(--ink-soft);
+    max-width: 64ch;
+    margin: -16px 0 30px;
+  }
+
+  /* ---------- part divider ---------- */
+  .part {
+    padding: 84px 0 26px;
+    border-top: 3px solid var(--ink);
+  }
+  .part .pn {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--marker);
+    font-weight: 700;
+  }
+  .part h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    margin: 12px 0 0;
+    letter-spacing: -0.02em;
+  }
+  .part p {
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 16px 0 0;
+  }
+
+  .pipe {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(96px, 1fr));
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+  .stage {
+    position: relative;
+    padding: 30px 10px 6px;
+    text-align: center;
+  }
+  .stage::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--line-strong);
+  }
+  .stage:first-child::before {
+    left: 50%;
+  }
+  .stage:last-child::before {
+    right: 50%;
+  }
+  .stage .dot {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--ink-soft);
+  }
+  .stage.key .dot {
+    background: var(--marker);
+    border-color: var(--marker);
+  }
+  .stage .n {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    color: var(--ink-faint);
+  }
+  .stage .t {
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .grid {
+    display: grid;
+    gap: 18px;
+  }
+  .g2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .g3 {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+  .g4 {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .card {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 24px;
+  }
+  .card h3 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 0 0 4px;
+  }
+  .card .tag {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--marker);
+  }
+  .card p {
+    margin: 12px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .card .out {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    border-top: 1px dashed var(--line-strong);
+    padding-top: 12px;
+  }
+  .card.role {
+    border-top: 4px solid var(--ink);
+  }
+  .card.role.human {
+    border-top-color: var(--marker);
+  }
+  .card.role .who {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .callout {
+    background: var(--marker-soft);
+    border-left: 4px solid var(--marker);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 26px;
+  }
+  .callout .big {
+    font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .callout .why {
+    margin: 16px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .callout.soft {
+    background: var(--paper-2);
+    border-left-color: var(--highlight);
+  }
+  .callout + .callout {
+    margin-top: 16px;
+  }
+
+  .vs {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .vs .box {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 26px;
+  }
+  .vs .box h3 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+  .vs .box .k {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .vs .box p {
+    margin: 10px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .vs .arrow {
+    font-family: var(--mono);
+    font-size: 1.5rem;
+    color: var(--marker);
+    text-align: center;
+  }
+  .vs .arrow small {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-top: 4px;
+  }
+  .vs .box.bad {
+    border-color: var(--line-strong);
+    opacity: 0.82;
+  }
+  .vs .box.bad h3 {
+    color: var(--ink-faint);
+    text-decoration: line-through;
+    text-decoration-color: var(--marker);
+    text-decoration-thickness: 3px;
+  }
+  .vs .box.good {
+    border-color: var(--marker);
+  }
+
+  .lib {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+    gap: 14px;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 15px;
+    align-items: center;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 17px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .meta:hover {
+    border-color: var(--marker);
+    transform: translateY(-2px);
+  }
+  .meta svg {
+    width: 52px;
+    height: 52px;
+    display: block;
+  }
+  .meta .type {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .meta .motif {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .meta .ex {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--ink-faint);
+    margin-top: 5px;
+  }
+  .meta.new {
+    border-color: var(--marker);
+  }
+  .meta.new .type::after {
+    content: " ·新";
+    color: var(--marker);
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    vertical-align: super;
+  }
+
+  .log {
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    overflow: hidden;
+    font-size: 0.94rem;
+  }
+  .logrow {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .logrow:first-child {
+    border-top: none;
+  }
+  .logrow .idx {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--marker);
+    background: var(--paper-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--line);
+  }
+  .logrow .body {
+    padding: 16px 18px;
+  }
+  .logrow .body .bug {
+    font-weight: 700;
+  }
+  .logrow .body .fix {
+    color: var(--ink-soft);
+    margin-top: 5px;
+    font-size: 0.9rem;
+  }
+  .logrow .body .fix b {
+    color: var(--marker);
+    font-weight: 700;
+  }
+
+  .tier {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    overflow: hidden;
+  }
+  .tier + .tier {
+    margin-top: 14px;
+  }
+  .tier .lvl {
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    color: #1a1a1a;
+  }
+  .tier.t1 .lvl {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .tier.t2 .lvl {
+    background: var(--highlight);
+  }
+  .tier.t3 .lvl {
+    background: var(--marker);
+    color: #fff;
+  }
+  .tier .lvl .num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+  .tier .lvl .nm {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .tier .desc {
+    padding: 22px 22px;
+    background: var(--paper-2);
+  }
+  .tier .desc .h {
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .tier .desc p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .roles {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .roles th,
+  .roles td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .roles th {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .roles td:first-child {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .roles tr:last-child td {
+    border-bottom: none;
+  }
+  .roles .human td:first-child {
+    color: var(--marker);
+  }
+
+  .formula {
+    text-align: center;
+    padding: 20px 0 0;
+  }
+  .formula .eq {
+    font-size: clamp(1rem, 2.6vw, 1.5rem);
+    font-weight: 800;
+    line-height: 1.9;
+  }
+  .formula .eq .op {
+    color: var(--marker);
+    margin: 0 0.35em;
+  }
+  .formula .eq .res {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .formula .note {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    margin-top: 18px;
+  }
+
+  /* ---------- steps (live teaching) ---------- */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    align-items: start;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--marker);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps li b {
+    display: block;
+  }
+  .steps li span {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  /* ---------- mantra ---------- */
+  .mantra {
+    display: grid;
+    gap: 12px;
+  }
+  .mantra .row {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .mantra .row .no {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--marker);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mantra .row .tx {
+    padding: 16px 18px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  /* ---------- checklist ---------- */
+  .check {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 10px 22px;
+  }
+  .check li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 10px 0;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+  }
+  .check li::before {
+    content: "";
+    width: 17px;
+    height: 17px;
+    margin-top: 5px;
+    border: 2px solid var(--marker);
+    border-radius: 4px;
+    display: block;
+  }
+
+  /* ---------- script quote ---------- */
+  .quote {
+    background: var(--paper-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    padding: 28px 30px;
+    position: relative;
+  }
+  .quote::before {
+    content: "“";
+    position: absolute;
+    top: -6px;
+    left: 16px;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--marker);
+    line-height: 1;
+    opacity: 0.7;
+  }
+  .quote p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.9;
+    padding-left: 12px;
+  }
+  .quote .cap {
+    margin-top: 14px;
+    padding-left: 12px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .close {
+    padding: 84px 0 60px;
+    border-top: 1px solid var(--line);
+  }
+  .close .q {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .close .sub {
+    color: var(--ink-soft);
+    margin-top: 22px;
+    max-width: 60ch;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 30px 0 60px;
+    color: var(--ink-faint);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .vs {
+      grid-template-columns: 1fr;
+    }
+    .vs .arrow {
+      transform: rotate(90deg);
+    }
+    .tier {
+      grid-template-columns: 1fr;
+    }
+    .roles thead {
+      display: none;
+    }
+    .roles td:first-child {
+      white-space: normal;
+    }
+  }
+</style>
+
+<button class="toggle" id="themeBtn" aria-label="切换深色 / 浅色">◐ 主题</button>
+
+<header class="hero wrap">
+  <div class="eyebrow reveal">导演手册 · Claude Code × Remotion 短视频生产线</div>
+  <h1 class="reveal">
+    脚本即时间轴。<br />
+    <span class="l2">你是导演，不是程序员。</span>
+  </h1>
+  <p class="lede reveal">
+    这套工作流不是"让 AI 随便生成一条视频"。它先把旁白变成一张精确的时间表，再把每段意思翻译成画面，最后让代码在<span class="cue">正确的时间</span>播放<span class="cue">正确的动画</span>。上篇讲透<b>底层逻辑</b>（怎么想），下篇给出<b>教学话术</b>（怎么讲）——理解到"能使用、能判断、能解释、能排错"的程度，就足够了。
+  </p>
+  <p class="doc-pair reveal">
+    本篇 = <b>导演手册</b>（理解与教学） · 姊妹篇 = <b>工程手册·脚本即时间轴.md</b>（施工参数与踩坑速查）
+  </p>
+  <div class="wavewrap reveal">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="strip">
+      <span>波形 · 听到了什么</span>
+      <span>→ 帧坐标 · 第几帧发生</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ PART A ============ -->
+  <div class="part wrap">
+    <div class="pn reveal">上篇 · Part A</div>
+    <h2 class="reveal">底层逻辑：怎么想</h2>
+    <p class="reveal">
+      看懂这一篇，你就能解释这条生产线的每一个环节为什么这样设计——而不是只会照着按按钮。
+    </p>
+  </div>
+
+  <!-- 00 pipeline -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A0 · 生产线</span>
+      <h2>一条旁白，走完九个阶段</h2>
+    </div>
+    <p class="sec-sub reveal">
+      每一步的产物喂给下一步。红点是"转换发生"的关键环节——声音在这里变成坐标，意思在这里变成画面。
+    </p>
+    <div class="pipe reveal">
+      <div class="stage"><span class="dot"></span><div class="n">01</div><div class="t">文案</div></div>
+      <div class="stage"><span class="dot"></span><div class="n">02</div><div class="t">配音</div></div>
+      <div class="stage key"><span class="dot"></span><div class="n">03</div><div class="t">自动对齐</div></div>
+      <div class="stage key"><span class="dot"></span><div class="n">04</div><div class="t">时间坐标</div></div>
+      <div class="stage"><span class="dot"></span><div class="n">05</div><div class="t">拆信息节拍</div></div>
+      <div class="stage key"><span class="dot"></span><div class="n">06</div><div class="t">设计画面</div></div>
+      <div class="stage"><span class="dot"></span><div class="n">07</div><div class="t">写成场景</div></div>
+      <div class="stage"><span class="dot"></span><div class="n">08</div><div class="t">Series 拼接</div></div>
+      <div class="stage"><span class="dot"></span><div class="n">09</div><div class="t">加音频渲染</div></div>
+    </div>
+  </section>
+
+  <!-- A1 four roles -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A1 · 分工</span>
+      <h2>最简单、最稳定的四角色模型</h2>
+    </div>
+    <p class="sec-sub reveal">
+      直播口语版：<b>你当导演，Whisper 负责找时间，Claude Code 当 AI 工程师，Remotion 当可编程视频摄影棚。</b>
+    </p>
+    <div class="grid g4">
+      <div class="card role human reveal">
+        <span class="who">Director</span>
+        <h3>你：导演与总审</h3>
+        <p>选题、文案、观点、视觉创意、审美判断、最终验收。你决定"讲什么"和"什么样才算好"。</p>
+      </div>
+      <div class="card role reveal">
+        <span class="who">Timing</span>
+        <h3>Whisper：听写员 + 时间定位员</h3>
+        <p>听 VO，找出每句话和每个关键词出现的准确时间，为动画建立时间坐标。</p>
+      </div>
+      <div class="card role reveal">
+        <span class="who">Engineering</span>
+        <h3>Claude Code：AI 工程师</h3>
+        <p>理解要求、规划项目、写 React + Remotion 代码、处理素材、运行命令、排错、修改实现。</p>
+      </div>
+      <div class="card role reveal">
+        <span class="who">Engine</span>
+        <h3>Remotion：可编程视频引擎</h3>
+        <p>提供时间、帧、场景编排、音视频组件、Studio 预览和最终渲染能力。</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 22px" class="callout soft reveal">
+      <p class="big" style="font-size: clamp(1.05rem, 2.2vw, 1.3rem)">为什么叫"AI 工程师"，不叫"AI 程序员"？</p>
+      <p class="why">
+        "程序员"只覆盖了写代码。实际工作流里，Claude Code 还会规划目录、读取规格、调用脚本、处理素材、运行检查、修 Bug、执行渲染——<b>程序员 + 动画技术执行 + 排错人员</b>的集合，用"工程师"更准确。
+      </p>
+    </div>
+    <div class="callout reveal">
+      <p class="big" style="font-size: clamp(1.05rem, 2.2vw, 1.3rem)">Remotion 不是创意工具，而是视频执行环境。</p>
+      <p class="why">
+        它不会主动想出"这里应该画一只泄气的气球"，也没有现成的"气球泄气"按钮。它提供的是<b>视频编程能力</b>：当前帧、时间区间、插值、弹性运动、场景顺序、音视频、预览与渲染。Claude Code 把这些能力组合成镜头——让气球的宽高、位置、摆角随帧号变化，观众才看到"泄气"。一句话：<span class="mark">Claude 定义动画规则，Remotion 按时间执行、预览并渲染这些规则。</span>
+      </p>
+    </div>
+
+    <table class="roles reveal" style="margin-top: 26px">
+      <thead><tr><th>完整工具链</th><th>负责什么</th></tr></thead>
+      <tbody>
+        <tr class="human"><td>人</td><td>写观点、判断画面、审核节奏、决定最终质量。始终是导演。</td></tr>
+        <tr><td>Claude Code</td><td>读规格、写程序、制作场景、修 Bug、运行渲染。执行团队。</td></tr>
+        <tr><td>Whisper</td><td>听音频，输出带时间戳的文字。听写员。</td></tr>
+        <tr><td>align_vo.py</td><td>把听写结果和标准文案重新对齐，算出 beat 窗口和卡点帧。</td></tr>
+        <tr><td>ffmpeg</td><td>转音频、检查和处理视频编码。</td></tr>
+        <tr><td>Remotion</td><td>按帧号执行动画并渲染。摄影机 + 剪辑台。</td></tr>
+        <tr><td>Studio</td><td>单独预览场景、跳帧、调 Props（注意：Save props 只写预览那份，成片要手动同步）。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- A2 three translations -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A2 · 内核</span>
+      <h2>底层其实只有三次"翻译"</h2>
+    </div>
+    <p class="sec-sub reveal">
+      看懂这三次翻译，就看懂了整套工作流。它们分别把声音、意思、设计，逐层变成机器能执行的东西。
+    </p>
+    <div class="grid g3">
+      <div class="card reveal">
+        <span class="tag">Translation 1</span>
+        <h3>声音 → 时间坐标</h3>
+        <p>
+          Whisper 先听音频，得到"第几秒听到什么字"。<span class="mark">align_vo.py</span> 再把听写结果和标准文案对上，算出每句话的起止帧，以及"90""跌""抬头""犹豫"等关键词落在哪一帧。
+        </p>
+        <div class="out">→ transcript-beats.md（全片施工时间表）</div>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Translation 2</span>
+        <h3>意思 → 画面</h3>
+        <p>
+          "2月开火、4月暂停……"不是显示成字幕，而是翻译成一条<span class="cue">时间轴</span>、四个节点依次亮起、一条红箭头甩回起点。<b>这一步最需要人判断</b>——AI 能执行画面，但"这句话最适合什么画面"需要导演思维。
+        </p>
+        <div class="out">→ 视觉隐喻（见 A5 隐喻库）</div>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Translation 3</span>
+        <h3>设计 → 代码</h3>
+        <p>
+          画面定了，Claude Code 用 Remotion 把它写成人物弹入、数字增长、折线涨跌、图标盖章、打字机……Remotion 不是传统剪辑软件，而是<span class="mark">用代码描述"第几帧，什么东西在哪里、多大、是否可见"</span>。
+        </p>
+        <div class="out">→ 9 个独立 Remotion 场景</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A3 VO first -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A3 · 第一原则</span>
+      <h2>为什么一定要先有配音，再写动画</h2>
+    </div>
+    <div class="vs reveal" style="margin-bottom: 26px">
+      <div class="box bad">
+        <span class="k">错误顺序</span>
+        <h3>先做动画</h3>
+        <p>凭感觉做动画 → 再放 VO → 动作与声音错位 → 大量返工。改一次语速或文案，时间全部作废。</p>
+      </div>
+      <div class="arrow">vs</div>
+      <div class="box good">
+        <span class="k">正确顺序</span>
+        <h3>先锁定 VO</h3>
+        <p>文案定稿 → 生成 VO → 自动对齐 → 得到关键词帧 → 再写动画。时间由实测驱动，人只审核、不手标。</p>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <p class="big">脚本决定讲什么，<span class="cue">配音决定什么时候讲</span>，动画跟着配音走。</p>
+      <p class="why">
+        "90"到底落在第 85 帧还是第 86 帧，不听真实配音无法知道；"跌"和"抬头"之间隔多久，不能靠估计；每个场景该多长，也由配音决定。旁白不是后期加进去的装饰，而是整条视频的<b>主时间轴</b>。
+      </p>
+    </div>
+  </section>
+
+  <!-- A4 beat vs scene -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A4 · 概念</span>
+      <h2>Beat 和 Scene 不是一回事</h2>
+    </div>
+    <div class="vs reveal">
+      <div class="box">
+        <span class="k">信息节拍</span>
+        <h3>Beat</h3>
+        <p>旁白里的一个信息节拍——观众在这一小段里，应该理解的<b>一件事</b>。</p>
+      </div>
+      <div class="arrow">→<small>11 → 9</small></div>
+      <div class="box">
+        <span class="k">视觉逻辑</span>
+        <h3>Scene</h3>
+        <p>一套完整的视觉逻辑。原则不是"一句话一换画面"，而是<b>一个完整视觉逻辑对应一个场景</b>。本项目 11 个 beat 收进 9 个场景。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- A5 metaphor library -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A5 · 手艺</span>
+      <h2>隐喻库：把一句话变成一个画面</h2>
+    </div>
+    <p class="sec-sub reveal">
+      这是"意思 → 画面"那一步的可复用工具。面对每段旁白，连续追问三个问题：<b>① 这句话真正要表达的核心信息是什么？② 用什么物体、图形或动作能让观众一眼理解？③ 旁白说到哪个词时，画面应该发生变化？</b>然后来这里归类——十有八九能落进已有母题。
+    </p>
+    <div class="lib">
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--marker)" stroke-width="3"><text x="26" y="34" text-anchor="middle" font-family="var(--mono)" font-size="20" font-weight="800" fill="var(--marker)" stroke="none">90</text><path d="M14 42h24" stroke="var(--ink-faint)"/></svg>
+        <div><div class="type">一个数量 / 规模多大</div><div class="motif">大数字计数器，0→N 跳动</div><div class="ex">S1 · 近 90 个目标</div></div>
+      </div>
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--ink)" stroke-width="3"><line x1="26" y1="8" x2="26" y2="44" stroke="var(--marker)"/><rect x="10" y="16" width="12" height="20" rx="2"/><rect x="30" y="16" width="12" height="20" rx="2" stroke="var(--ink-faint)"/></svg>
+        <div><div class="type">两个选项 / 一种对立</div><div class="motif">分屏对峙，左右大字 + 荧光笔扫词</div><div class="ex">S2 · 真打？谈判筹码？</div></div>
+      </div>
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--ink)" stroke-width="3"><line x1="8" y1="30" x2="44" y2="30"/><circle cx="14" cy="30" r="3" fill="var(--ink)"/><circle cx="24" cy="30" r="3" fill="var(--ink)"/><circle cx="34" cy="30" r="3" fill="var(--ink)"/><circle cx="42" cy="30" r="4" fill="var(--marker)" stroke="var(--marker)"/></svg>
+        <div><div class="type">时间顺序 / 怎么演变</div><div class="motif">横向时间轴，节点逐个亮</div><div class="ex">S3 · 2月…4月…6月…7月</div></div>
+      </div>
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--marker)" stroke-width="3"><polyline points="8,20 20,22 30,40 40,12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><div class="type">涨了跌了 / 一次性趋势</div><div class="motif">折线图，随词上下</div><div class="ex">S4 · 跌 → 抬头</div></div>
+      </div>
+      <div class="meta new reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--marker)" stroke-width="2.4"><polyline points="6,26 10,24 13,27 16,22 20,25 23,20 27,23 30,30 34,33 37,30 41,35 46,32" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="32" r="3" fill="var(--marker)" stroke="none"/></svg>
+        <div><div class="type">行情随某状态反复涨跌</div><div class="motif">股市 ticker：自左向右逐帧描画，状态定涨跌 + 跳空 + 高频抖动</div><div class="ex">S6 · 打=涨 · 停=跌</div></div>
+      </div>
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--ink)" stroke-width="3"><rect x="20" y="10" width="12" height="34" rx="3"/><rect x="23" y="6" width="6" height="4" fill="var(--ink)" stroke="none"/><rect x="22" y="28" width="8" height="14" fill="var(--marker)" stroke="none"/><path d="M27 18l-4 8h3l-2 7 6-9h-3l3-6z" fill="var(--ink)" stroke="none"/></svg>
+        <div><div class="type">积累 / 蓄力 / 充能</div><div class="motif">蓄力电池（电极帽 + 分格电量 + 闪电）+ 图标盖章</div><div class="ex">S5 · 报复·封锁·袭船</div></div>
+      </div>
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="none"><rect x="8" y="20" width="36" height="16" rx="8" fill="var(--marker)"/><circle cx="34" cy="28" r="6" fill="var(--paper)"/></svg>
+        <div><div class="type">反复 / 来回摇摆</div><div class="motif">开关拨动——只在状态真正切换时翻面，可与"下注/计数"解耦</div><div class="ex">S6 · 打一下、停一下</div></div>
+      </div>
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--ink)" stroke-width="3"><path d="M26 10a16 16 0 1 1-11 5" stroke-linecap="round"/><path d="M13 12l2 8 8-3" fill="var(--marker)" stroke="var(--marker)" stroke-linejoin="round"/></svg>
+        <div><div class="type">循环 / 走不出的怪圈</div><div class="motif">节点逐个落定 → 箭头连成环 → 闭合后旋转</div><div class="ex">S7 · 打不死·谈不拢·拖不起</div></div>
+      </div>
+      <div class="meta new reveal">
+        <svg viewBox="0 0 52 52" fill="none"><text x="22" y="36" text-anchor="middle" font-size="30" font-weight="900" fill="var(--marker)">!</text><path d="M34 14l6-4M36 24l7-1M34 33l6 3" stroke="var(--ink-faint)" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div><div class="type">一句要砸出去的宣言</div><div class="motif">文字冲击：关键词猛地蹦出（scale 过冲）+ 整句震荡</div><div class="ex">S7 · 不是好战！</div></div>
+      </div>
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--ink)" stroke-width="3"><rect x="10" y="14" width="18" height="26" rx="3" transform="rotate(-8 19 27)"/><rect x="26" y="12" width="18" height="26" rx="3" transform="rotate(6 35 25)" stroke="var(--marker)"/></svg>
+        <div><div class="type">抉择 / 摊牌 / 几个选项</div><div class="motif">卡片拍落——点数花色各异才像牌</div><div class="ex">S8 · 打明白 A♠ / 别吓市场 K♥</div></div>
+      </div>
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--ink)" stroke-width="3"><line x1="12" y1="22" x2="34" y2="22"/><line x1="12" y1="30" x2="28" y2="30"/><rect x="36" y="26" width="6" height="10" fill="var(--marker)" stroke="none"/></svg>
+        <div><div class="type">结论 / 情绪落点</div><div class="motif">打字机 + 一个象征物（倾斜摆放破掉水平构图）</div><div class="ex">S9 · 是犹豫 + 燃烧美钞</div></div>
+      </div>
+      <div class="meta reveal">
+        <svg viewBox="0 0 52 52" fill="none" stroke="var(--ink)" stroke-width="3"><circle cx="26" cy="19" r="8"/><path d="M13 44c0-9 6-14 13-14s13 5 13 14" stroke-linecap="round"/><path d="M11 17l-3 3 3 3" stroke="var(--marker)"/></svg>
+        <div><div class="type">一个人在说话 / 一个立场</div><div class="motif">半调人像弹入 + 红描边（两人入场方向要区分开）</div><div class="ex">S1 特朗普·左升 / S5 哈梅内伊·右滑</div></div>
+      </div>
+    </div>
+    <div style="margin-top: 22px" class="callout soft reveal">
+      <p class="big" style="font-size: clamp(1.05rem, 2.2vw, 1.3rem)">同一句话，不止一个答案。</p>
+      <p class="why">
+        "市场松了一口气"可以是气球泄气、压力表指针下降、弹簧松开——都对。本项目最终把这一 beat 并进"伊朗也在喘一口气"，选了<b>蓄力电池</b>（对手在回血）这个更扣题的视角。隐喻库给的是候选，<b>选哪个是导演的取舍</b>。遇到库里没有的类型，就和 AI 一起发明一个新母题，然后把它沉淀回库里——库就是这么长大的。
+      </p>
+    </div>
+  </section>
+
+  <!-- A6 keyword × frame -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A6 · 时间</span>
+      <h2>关键词决定动作，帧号决定时刻</h2>
+    </div>
+    <p class="sec-sub reveal">
+      30fps 可以理解成每秒有 30 个可精确定位的时间格子。关键词负责告诉动画"该动什么"，帧号负责告诉程序"准确什么时候动"：
+    </p>
+    <div class="grid g4">
+      <div class="card reveal"><span class="tag">S1</span><p style="margin-top:8px">说到"<b>90</b>"时，计数器才落定在 90。</p></div>
+      <div class="card reveal"><span class="tag">S4</span><p style="margin-top:8px">说到"<b>跌</b>"时，折线才向下砸。</p></div>
+      <div class="card reveal"><span class="tag">S5</span><p style="margin-top:8px">说到"<b>封锁</b>"时，锁链图标才盖下。</p></div>
+      <div class="card reveal"><span class="tag">S9</span><p style="margin-top:8px">说到"<b>犹豫</b>"时，红字才打出来。</p></div>
+    </div>
+    <div style="margin-top: 22px" class="callout reveal">
+      <p class="big" style="font-size: clamp(1.05rem, 2.2vw, 1.3rem)">卡点帧永远不手写、不估计——在 script.md 里给关键词标上【】，对齐脚本自动算出实测帧。</p>
+      <p class="why">动画的最强瞬间（数字落定、线砸下、图标盖章）必须钉在关键词被念出来的那一帧。这是全片的命脉，也是"脚本即时间轴"五个字的落点。</p>
+    </div>
+  </section>
+
+  <!-- A7 scenes & series -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A7 · 结构</span>
+      <h2>每一幕单独拍，最后统一剪</h2>
+    </div>
+    <div class="grid g2">
+      <div class="card reveal">
+        <span class="tag">为什么分场景</span>
+        <h3>Scene：局部时间</h3>
+        <p>整条视频写进一个文件会非常难改。拆开后，每幕可以单独预览、单独跳帧、单独调位置和参数，出错时也更容易定位。每个 Scene 只关心自己场景内的第几帧。</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">谁来组装</span>
+        <h3>Series：全片顺序</h3>
+        <p>母合成用 Series 把全部 Scene 按顺序接成整条视频，各场景时长之和必须等于音频总帧数。<b>注意：中间场景不能随意加减时长</b>——一动，后面全部偏离旁白。要"留一口气"只能在场景内部做，或延长最后一个场景。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- A8 reuse -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A8 · 复用</span>
+      <h2>换主题时，三层各自怎么动</h2>
+    </div>
+    <p class="sec-sub reveal">
+      把流水线想成一个视频工厂。越往下越稳定：引擎永不改，参数换数字，创作每次重来。一句话：<b>保留工厂，更换订单。</b>
+    </p>
+    <div class="tier t1 reveal">
+      <div class="lvl"><span class="num">LAYER 1</span><span class="nm">引擎</span></div>
+      <div class="desc"><div class="h">永远不用改，换任何主题都原样复用</div><p>对齐脚本、抠图与半调、公共组件（调色板 / 字体 / 动效原语 / 纸背景 / 红描边 / 图标）、工程配置、渲染与校验流程。这些是机器和电路，跟你讲什么内容无关。</p></div>
+    </div>
+    <div class="tier t2 reveal">
+      <div class="lvl"><span class="num">LAYER 2</span><span class="nm">参数</span></div>
+      <div class="desc"><div class="h">结构不变，只换数字和文字</div><p>新的 script.md、新的 vo.mp3、每个场景的位置 / 缩放 / 文案 / 卡点帧、新素材、（换品牌时）调色板。同一台机器，喂进不同设置。</p></div>
+    </div>
+    <div class="tier t3 reveal">
+      <div class="lvl"><span class="num">LAYER 3</span><span class="nm">创作</span></div>
+      <div class="desc"><div class="h">每次都要重新想 —— 这层就是"跟 AI 对话完成"的</div><p>场景数量、每个场景用什么画面隐喻、beat→画面→动画的映射。第一层是词汇和语法，第二层是填空，第三层是造句。词汇能复用，句子每次新写。</p></div>
+    </div>
+  </section>
+
+  <!-- A9 triage + bug log -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A9 · 排错</span>
+      <h2>先判断问题属于哪一层，再让 AI 修</h2>
+    </div>
+    <p class="sec-sub reveal">
+      导演不需要亲手修完所有代码，但必须会<b>描述问题</b>。不要只说"画面不对，重做"——先归类，再给 Claude Code 具体线索和证据。
+    </p>
+    <table class="roles reveal" style="margin-bottom: 34px">
+      <thead><tr><th>问题层</th><th>判断方法</th></tr></thead>
+      <tbody>
+        <tr><td>时间问题</td><td>动作提前、延后或没卡上关键词。查关键词帧、场景内帧和母合成拼接。</td></tr>
+        <tr><td>素材问题</td><td>透明通道不存在、主体周围大片空白、视频黑底绿底。先查真实文件内容，别信文件名。</td></tr>
+        <tr><td>布局问题</td><td>人物、描边、图表、标题错位。查尺寸、objectFit、缩放与坐标。</td></tr>
+        <tr><td>字体问题</td><td>中文乱码、字体临时下载失败。只加载真正用到的字体，避免运行时网络依赖。</td></tr>
+        <tr><td>同步问题</td><td><b>Studio 里调好了、成片却没变</b>——两份 props（预览用 / 成片用）不会自动同步，要手动同步并跑校验脚本。</td></tr>
+        <tr><td>渲染环境</td><td>网络变化、内存 CPU 压力、在线资源加载失败。减少网络依赖、降低并发。</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head reveal">
+      <span class="sec-tc">A9+ · 案例</span>
+      <h2 style="font-size: clamp(1.2rem, 2.6vw, 1.6rem)">Bug 不是麻烦，是路标</h2>
+    </div>
+    <p class="sec-sub reveal">
+      每个 bug 都暴露了一条"看起来对、其实不对"的假设。修复方式本身，就是这套工作流最值钱的经验。
+    </p>
+    <div class="log reveal">
+      <div class="logrow"><div class="idx">01</div><div class="body"><div class="bug">人物本体和红描边对不上</div><div class="fix">人物按比例显示、红蒙版却被拉伸填满。<b>修复：</b>描边必须跟人物用同一种缩放方式。</div></div></div>
+      <div class="logrow"><div class="idx">02</div><div class="body"><div class="bug">动画在卡点帧仍然看不见</div><div class="fix">元素从透明度 0 开始，卡点帧只是动画起点、真正看见晚几帧。<b>修复：</b>卡点帧先保证可见，冲击感交给缩放过冲。</div></div></div>
+      <div class="logrow"><div class="idx">03</div><div class="body"><div class="bug">数字 90 提前一帧出现</div><div class="fix">缓动曲线提前逼近终点，round() 提前把 89.x 变 90。<b>修复：</b>计数器用线性，第 85 帧是 89、第 86 帧才是 90。</div></div></div>
+      <div class="logrow"><div class="idx">04</div><div class="body"><div class="bug">文件名叫"透明海浪"，其实没有透明通道</div><div class="fix"><b>修复：</b>不信文件名，查真实编码；用灰度化去掉绿幕感，再循环续播避免波浪冻住。</div></div></div>
+      <div class="logrow"><div class="idx">05</div><div class="body"><div class="bug">油轮图片很大，船本身很小</div><div class="fix">画布大、主体周围全是透明空白。<b>修复：</b>调位置前先量主体在图里的真实边界，别只看图片总尺寸。</div></div></div>
+      <div class="logrow"><div class="idx">06</div><div class="body"><div class="bug">在线图标可能在渲染时丢失</div><div class="fix">运行时异步拉图，渲染可能在图标到达前截图。<b>修复：</b>把 SVG 路径直接内联进项目，不依赖网络。</div></div></div>
+      <div class="logrow"><div class="idx">07</div><div class="body"><div class="bug">燃烧美钞在浅色背景上发白</div><div class="fix">screen 混合会把浅底进一步提亮。<b>修复：</b>在钞票下方垫一层暗底，让火焰保留、颜色和对比恢复。</div></div></div>
+      <div class="logrow"><div class="idx">08</div><div class="body"><div class="bug">第一次长渲染中途失败（ERR_NETWORK_CHANGED）</div><div class="fix">渲染中网络状态变化，字体 / 素材连接被打断。<b>修复方向：</b>删无用字体、降并发、字体本地托管。</div></div></div>
+      <div class="logrow"><div class="idx">09</div><div class="body"><div class="bug">Studio 里调好参数，成片却一点没变</div><div class="fix">Save props 只写"单场景预览"那份，成片用的是母合成里另一份写死的参数，两份<b>不会自动同步</b>。<b>修复：</b>改完手动同步 + 用校验脚本一键比对查漏。</div></div></div>
+      <div class="logrow"><div class="idx">10</div><div class="body"><div class="bug">预览里人物半调忽明忽暗，像曝光在跳</div><div class="fix">Studio 把画布缩进小窗，细网点被降采样成亚像素，产生摩尔纹——<b>成片里并不存在</b>。<b>修复：</b>命令行渲帧 + 像素级对比验证，别在缩小的预览里下结论。</div></div></div>
+    </div>
+  </section>
+
+  <!-- A10 formula -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">A10 · 总公式</span>
+      <h2>最容易记住的一条式子</h2>
+    </div>
+    <div class="formula reveal">
+      <div class="eq">
+        <span class="res">最终视频质量 =</span>
+        文案质量<span class="op">×</span>时间对齐<span class="op">×</span>视觉表达<span class="op">×</span>动画执行<span class="op">×</span>人工审核
+      </div>
+      <p class="note">这是乘法，不是加法——任何一项接近零，最终效果都会明显下降。</p>
+    </div>
+  </section>
+
+  <!-- ============ PART B ============ -->
+  <div class="part wrap">
+    <div class="pn reveal">下篇 · Part B</div>
+    <h2 class="reveal">教学与课程：怎么讲</h2>
+    <p class="reveal">
+      这一篇给要开直播、做课程的你：定位话术、讲解顺序、开场稿、口令、自测和卖点。全部经过"不夸大"校准。
+    </p>
+  </div>
+
+  <!-- B1 positioning -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">B1 · 定位</span>
+      <h2>你的目标：导演型操作者</h2>
+    </div>
+    <p class="sec-sub reveal">
+      你不需要成为 Remotion 源码专家，也不需要把自己训练成传统 React 工程师。你的目标是成为这条生产线的"导演型操作者"：知道各工具负责什么、能给 AI 工程师下清楚的指令、能判断结果是否正确、能把整套流程讲给学生听。
+    </p>
+    <div class="callout reveal">
+      <p class="big">不是研究发动机如何制造，而是学会驾驶、判断故障，并带别人跑通一条路线。</p>
+      <p class="why">
+        理解到"<b>能使用、能判断、能解释、能排错</b>"的程度即可——不必深入 React 更新机制、浏览器渲染管线或视频编码器源码。本手册上篇，就是按这个深度校准的。
+      </p>
+    </div>
+  </section>
+
+  <!-- B2 live teaching -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">B2 · 直播</span>
+      <h2>直播时如何讲整套工作流</h2>
+    </div>
+    <p class="sec-sub reveal">
+      不要从 React、函数或编码原理讲起。先给观众一张简单地图，再用一个具体例子现场演示。推荐顺序：
+    </p>
+    <ol class="steps reveal">
+      <li><div><b>先讲分工</b><span>你出创意，Whisper 找时间，Claude Code 工程化，Remotion 执行与渲染。</span></div></li>
+      <li><div><b>再讲流程</b><span>旁白定稿 → VO → 时间对齐 → 视觉设计 → 场景代码 → 预览修改 → 母合成 → 成片。</span></div></li>
+      <li><div><b>现场拿一句旁白演示</b><span>例如"市场终于松了一口气"。</span></div></li>
+      <li><div><b>让观众一起想视觉方案</b><span>气球泄气？压力表下降？弹簧松开？——现场体验"一句话不止一个答案"。</span></div></li>
+      <li><div><b>选定方案后让 Claude Code 写场景</b><span>再到 Studio 里当场调参数、看变化。</span></div></li>
+      <li><div><b>最后点破复用</b><span>成功的场景会沉淀为模板，下一条视频不再从零开始。</span></div></li>
+    </ol>
+    <div style="margin-top: 26px" class="quote reveal">
+      <p>
+        大家先不要把这门课理解成编程课，也不要把它理解成传统剪辑课。我们要搭建的是一条 AI 视频生产线：你负责选题、文案、创意和审美；Claude Code 或 Codex 负责把你的视觉想法工程化成动画代码；Remotion 负责让代码拥有时间、动画、预览和视频导出能力。我们先用 Whisper 找到旁白中关键词出现的准确时间，再设计相应画面，让动画在说到那个词的瞬间发生。
+      </p>
+      <div class="cap">可直接使用的直播开场稿</div>
+    </div>
+  </section>
+
+  <!-- B3 mantras -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">B3 · 口令</span>
+      <h2>五句直播口令</h2>
+    </div>
+    <p class="sec-sub reveal">
+      每句都能单独成为一页 PPT、一条弹幕回复、一个课程章节标题。讲课卡壳时，回到这五句。
+    </p>
+    <div class="mantra reveal">
+      <div class="row"><div class="no">1</div><div class="tx">你负责内容、创意、审美和验收；Claude Code 负责工程化；Remotion 负责按帧执行和渲染。</div></div>
+      <div class="row"><div class="no">2</div><div class="tx">先锁定 VO，再制作动画。</div></div>
+      <div class="row"><div class="no">3</div><div class="tx">文案先拆成 Beat，再把 Beat 翻译成 Scene。</div></div>
+      <div class="row"><div class="no">4</div><div class="tx">关键词决定动作，帧号决定时刻。</div></div>
+      <div class="row"><div class="no">5</div><div class="tx">保留生产线，更换文案、素材和视觉表达。</div></div>
+    </div>
+  </section>
+
+  <!-- B4 self test -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">B4 · 自测</span>
+      <h2>能讲清这些，就足够教应用型课程</h2>
+    </div>
+    <ul class="check reveal">
+      <li>我能在一分钟内说清楚四个角色的分工。</li>
+      <li>我能解释为什么必须先锁定 VO。</li>
+      <li>我能拿任意一句旁白，提出至少三种视觉隐喻。</li>
+      <li>我能解释关键词与帧号的关系。</li>
+      <li>我能解释 Beat 和 Scene 为什么不一定一一对应。</li>
+      <li>我知道哪些组件可以复用，哪些内容每次必须重做。</li>
+      <li>我能把问题归入时间、素材、布局、字体、同步或渲染环境。</li>
+      <li>我能给 Claude Code 写出具体、可执行的修改要求。</li>
+    </ul>
+  </section>
+
+  <!-- B5 selling points -->
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tc">B5 · 卖点</span>
+      <h2>课程卖点：精简、通俗、不夸大</h2>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><span class="tag">卖点 1</span><h3>不要求先会编程</h3><p>主要代码与排错由 Coding Agent 完成，你学的是指挥与判断。</p></div>
+      <div class="card reveal"><span class="tag">卖点 2</span><h3>旁白与动画精准卡点</h3><p>自动找到关键词时间，让动画落在正确瞬间——不靠手动拖时间线。</p></div>
+      <div class="card reveal"><span class="tag">卖点 3</span><h3>用规则和参数生成视频</h3><p>改一个数字就换一版，比逐帧手调稳定、可复现。</p></div>
+      <div class="card reveal"><span class="tag">卖点 4</span><h3>越做越快</h3><p>成功场景沉淀为模板与母题库，第一条最慢，之后半天到一天一条。</p></div>
+    </div>
+    <div style="margin-top: 22px" class="callout reveal">
+      <p class="big" style="font-size: clamp(1.05rem, 2.4vw, 1.45rem)">宣传页一句话：不会代码也能做——旁白自动对齐、AI 生成动画、场景模板复用，一套流程完成 Vox 风格短视频。</p>
+      <p class="why">
+        正式课程中应同时说明：<b>创意、事实判断、审美和最终审核仍然由人负责</b>。不要把课程包装成"一键自动成片"——诚实是长期卖课最大的护城河。
+      </p>
+    </div>
+  </section>
+</main>
+
+<section class="close wrap">
+  <div class="eyebrow reveal" style="margin-bottom: 18px">真正理解这套流程的一句话</div>
+  <p class="q reveal">
+    这不是把素材拼到声音上，而是<br />先把声音变成<span class="cue">坐标</span>，再让每一个视觉元素<span class="mark">按坐标执行任务</span>。
+  </p>
+  <p class="sub reveal">
+    你要教给学生的，不是某几个 Remotion API，而是把"语言 → 视觉隐喻 → 动画逻辑 → 可执行代码 → 视频"串成一条稳定的生产线。工具未来可能变化，这种工作方法不会轻易过时。换成经济、历史、书评、社会观察——只是换一套内容、一组时间坐标、一套视觉表达，底层生产线并没有变。
+  </p>
+</section>
+
+<footer class="wrap">
+  <span>项目案例 · 《油价与犹豫》 · 1920×1080 · 30fps · 1579 帧</span>
+  <span>姊妹篇 · 工程手册·脚本即时间轴.md</span>
+  <span>Claude Code × Remotion × Whisper</span>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeBtn");
+    function current() {
+      var set = root.getAttribute("data-theme");
+      if (set) return set;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+    btn.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      draw();
+    });
+
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = document.querySelectorAll(".reveal");
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) {
+        el.classList.add("in");
+      });
+    } else {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      items.forEach(function (el) {
+        io.observe(el);
+      });
+    }
+
+    var cv = document.getElementById("wave");
+    var ctx = cv.getContext("2d");
+    var t0 = performance.now();
+    function css(name) {
+      return getComputedStyle(root).getPropertyValue(name).trim();
+    }
+    function draw(now) {
+      var w = cv.clientWidth,
+        h = cv.clientHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = w * dpr;
+      cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      var marker = css("--marker") || "#e04329";
+      var faint = css("--ink-faint") || "#6f6a60";
+      var mid = h / 2;
+      var time = ((now || performance.now()) - t0) / 1000;
+      var split = w * 0.5;
+      var n = Math.floor(w / 11);
+      for (var i = 0; i < n; i++) {
+        var x = 6 + (i / n) * (w - 12);
+        if (x < split) {
+          var seed = Math.sin(i * 0.7) * 0.5 + Math.sin(i * 1.9 + 1) * 0.5;
+          var puls = reduce ? 1 : 0.72 + 0.28 * Math.sin(time * 2 + i * 0.4);
+          var amp = (10 + Math.abs(seed) * 40) * puls * (0.4 + (x / split) * 0.6);
+          ctx.strokeStyle = marker;
+          ctx.lineWidth = 3;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(x, mid - amp);
+          ctx.lineTo(x, mid + amp);
+          ctx.stroke();
+        } else {
+          var major = i % 5 === 0;
+          ctx.strokeStyle = major ? faint : css("--line-strong") || faint;
+          ctx.lineWidth = major ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(x, mid - (major ? 26 : 14));
+          ctx.lineTo(x, mid + (major ? 26 : 14));
+          ctx.stroke();
+        }
+      }
+      ctx.strokeStyle = css("--line-strong") || faint;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(6, mid);
+      ctx.lineTo(w - 6, mid);
+      ctx.stroke();
+      ctx.strokeStyle = marker;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(split, 12);
+      ctx.lineTo(split, h - 12);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    if (reduce) {
+      draw();
+    } else {
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener("resize", function () {
+      if (reduce) draw();
+    });
+  })();
+</script>
